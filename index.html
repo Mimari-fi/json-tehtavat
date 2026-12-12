@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oma JSON-tietue – JSON-harjoitukset</title>
+
+  <!-- Bootstrap 5.3.9 CSS CDN:stä. integrity varmistaa, ettei tiedostoa ole muutettu -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Omat tyylit Bootstrapin jälkeen, jotta ne voivat ohittaa sen oletukset -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Ohituslinkki näppäimistön käyttäjille (WCAG 2.4.1) -->
+  <a class="visually-hidden-focusable" href="#sisalto">Siirry sisältöön</a>
+
+  <!-- ===== NAVIGAATIO (sama kaikilla sivuilla) ===== -->
+  <header>
+    <nav class="navbar navbar-expand-md navbar-forest" data-bs-theme="dark" aria-label="Päävalikko">
+      <div class="container">
+        <a class="navbar-brand" href="./">JSON-harjoitukset</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Avaa valikko">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Tietue</a></li>
+            <li class="nav-item"><a class="nav-link" href="toteutus.html">Toteutus</a></li>
+            <li class="nav-item"><a class="nav-link" href="poke.html">Pokemon-haku</a></li>
+            <li class="nav-item"><a class="nav-link" href="saa.html">Sää</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="sisalto" class="container py-4 flex-grow-1" tabindex="-1">
+    <!-- Tähän kirjoitetaan tietue.json-tiedoston sisältö (js/tietue.js).
+         aria-live kertoo ruudunlukijalle, kun sisältö vaihtuu. -->
+    <div id="vastaus" aria-live="polite">
+      <p>Haetaan tietoja…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer bg-body-tertiary py-4 mt-5">
+    <div class="container small">
+      <p class="mb-1">Digitekniikat, oppimistehtävä 4 (JSON ja Fetch API) · Mimari</p>
+      <p class="mb-0">Rajapinnat: <a href="https://pokeapi.co/">PokeAPI</a> ·
+        Säätiedot: <a href="https://openweathermap.org/">OpenWeather</a></p>
+    </div>
+  </footer>
+
+  <!-- Bootstrapin JS (hampurilaisvalikko) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <!-- Sivun oma JavaScript -->
+  <script src="js/tietue.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* ===== JSON-harjoitukset – omat tyylit =====
+   Pohjana tehtävän 3 Polulle-sivuston tyylit (värit, fontit, navi).
+   Bootstrap hoitaa suurimman osan ulkoasusta. */
+
+/* ===== Fontit =====
+   Ladataan omasta reposta (fonts-kansio), ei Google Fontsista.
+   Lisenssi: SIL Open Font License (fonts/OFL-*.txt). */
+@font-face {
+  font-family: "Bitter";
+  src: url("../fonts/bitter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Väripaletti "Metsä" ===== */
+:root {
+  --forest-900: #1f3d2b;  /* navi */
+  --forest-700: #2f5d3a;  /* napit, linkit */
+  --forest-800: #264d30;  /* napin hover */
+  --paper: #f6f4ee;       /* sivun tausta */
+  --ink: #1f2a22;         /* leipäteksti */
+
+  /* Bootstrapin muuttujat ylikirjoitetaan omilla väreillä */
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-primary: var(--forest-700);
+  --bs-primary-rgb: 47, 93, 58;
+  --bs-link-color: var(--forest-700);
+  --bs-link-color-rgb: 47, 93, 58;
+  --bs-link-hover-color: var(--forest-900);
+  --bs-link-hover-color-rgb: 31, 61, 43;
+  --bs-tertiary-bg: #ece8dc;
+  --bs-tertiary-bg-rgb: 236, 232, 220;
+  --bs-focus-ring-color: rgba(47, 93, 58, 0.35);
+}
+
+/* Otsikot ja logo Bitter-fontilla */
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 600;
+}
+
+/* Navi tummanvihreä. data-bs-theme="dark" vaalentaa tekstit. */
+.navbar-forest {
+  background-color: var(--forest-900);
+}
+
+/* Kortit valkoisina, jotta ne erottuvat taustasta */
+.card {
+  --bs-card-bg: #fff;
+}
+
+/* Pääpainike vihreäksi (Bootstrapin napit ovat valmiiksi sinisiä) */
+.btn-primary {
+  --bs-btn-bg: var(--forest-700);
+  --bs-btn-border-color: var(--forest-700);
+  --bs-btn-hover-bg: var(--forest-800);
+  --bs-btn-hover-border-color: var(--forest-800);
+  --bs-btn-active-bg: var(--forest-900);
+  --bs-btn-active-border-color: var(--forest-900);
+  --bs-btn-focus-shadow-rgb: 47, 93, 58;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--forest-700);
+  --bs-btn-border-color: var(--forest-700);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--forest-700);
+  --bs-btn-hover-border-color: var(--forest-700);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--forest-800);
+  --bs-btn-active-border-color: var(--forest-800);
+  --bs-btn-focus-shadow-rgb: 47, 93, 58;
+}
+
+/* Kuvauslistan (dl) otsikot lihavoituna */
+.data-list dt {
+  font-weight: 600;
+}
+
+/* Pokemonin kuva: pikselikuva pysyy terävänä suurennettuna */
+.poke-sprite {
+  width: 192px;
+  height: 192px;
+  image-rendering: pixelated;
+}
+
+/* Sääkuvake taustaa vasten, jotta valkoiset pilvet erottuvat */
+.weather-icon {
+  background-color: var(--bs-tertiary-bg);
+  border-radius: 50%;
+}
+
+/* Footerin linkit tummempina kontrastin vuoksi (WCAG 1.4.3) */
+.site-footer a {
+  color: var(--bs-link-hover-color);
+}
+
+/* Ohituslinkin kohde: ei turhaa fokusreunusta */
+main:focus {
+  outline: none;
+}

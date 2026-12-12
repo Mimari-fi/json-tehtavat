@@ -1,0 +1,11 @@
+{
+  "toteutus": "Digitekniikat",
+  "oppilaitos": "Haaga-Helia",
+  "osallistujia": 5,
+  "osallistujat": ["Aino", "Eero", "Helmi", "Onni", "Venla"],
+  "alkaa": "2025-01-13",
+  "paattyy": "2025-03-14",
+  "kestoViikkoina": 8,
+  "kuva": "img/toteutus.svg",
+  "kuvaTeksti": "Piirroskuva kannettavasta tietokoneesta, jonka näytöllä on koodia"
+}
